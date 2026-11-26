@@ -38,7 +38,7 @@ const envSchema = z.object({
   SMTP_PORT: z.coerce.number().optional(),
   SMTP_USER: z.string().optional(),
   SMTP_PASS: z.string().optional(),
-  EMAIL_FROM: z.string().default('JanSamadhan <no-reply@jansamadhan.jharkhand.gov.in>'),
+  EMAIL_FROM: z.string().default('JanSamadhan <no-reply@jansamadhan.up.gov.in>'),
 
   // AI & Embeddings
   AI_PROVIDER: z.enum(['mock', 'gemini', 'openai']).default('mock'),

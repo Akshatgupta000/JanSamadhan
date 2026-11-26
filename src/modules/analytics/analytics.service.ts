@@ -1,5 +1,6 @@
 import { prisma } from '../../config/database';
 import { ReportStatus, ProjectStatus, IRL, ClusterStatus } from '@prisma/client';
+import { STATE_CONFIG } from '../../config/geography';
 
 export class AnalyticsService {
   public static async getOverview() {
@@ -113,7 +114,7 @@ export class AnalyticsService {
       const depMatch = districtDeployments.find((d) => d.district.toLowerCase() === dr.district.toLowerCase());
       return {
         district: dr.district,
-        state: 'Jharkhand',
+        state: STATE_CONFIG.name,
         reportCount: dr._count.id,
         totalAffectedPopulation: dr._sum.estimatedAffectedPopulation || 0,
         activeDeployments: depMatch?._count.id || 0,

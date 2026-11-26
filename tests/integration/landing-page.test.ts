@@ -15,7 +15,7 @@ describe('JanSamadhan Innovation Hub - Landing Page Frontend Integration Tests',
     expect(res.status).toBe(200);
     expect(res.headers['content-type']).toContain('text/html');
     expect(res.text).toContain('JanSamadhan Innovation Hub');
-    expect(res.text).toContain('Building a smarter, more collaborative innovation ecosystem for Jharkhand');
+    expect(res.text).toContain('Building a smarter, more collaborative innovation ecosystem for Uttar Pradesh');
     expect(res.text).toContain('Every Problem Can Spark a');
     expect(res.text).toContain('Better Tomorrow');
     expect(res.text).toContain('From a Local Challenge to a Lasting Solution');
@@ -42,8 +42,14 @@ describe('JanSamadhan Innovation Hub - Landing Page Frontend Integration Tests',
     const res = await request(app).get('/js/app.js');
     expect(res.status).toBe(200);
     expect(res.headers['content-type']).toMatch(/javascript/);
-    expect(res.text).toContain('initJharkhandMap');
-    expect(res.text).toContain('JHARKHAND_DISTRICTS');
+    expect(res.text).toContain('initUttarPradeshMap');
+    expect(res.text).toContain('UP_DISTRICTS');
+  });
+
+  it('GET /images/hero-collaboration.jpg should serve local static image asset', async () => {
+    const res = await request(app).get('/images/hero-collaboration.jpg');
+    expect(res.status).toBe(200);
+    expect(res.headers['content-type']).toContain('image/jpeg');
   });
 
   it('GET /api/v1/non-existent-route should still return 404', async () => {

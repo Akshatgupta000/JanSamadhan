@@ -277,7 +277,7 @@ model Organization {
   contactPhone             String?
   address                  String?
   district                 String
-  state                    String             @default("Jharkhand")
+  state                    String             @default("Uttar Pradesh")
   latitude                 Float?
   longitude                Float?
   areasOfExpertise         Json?
@@ -425,7 +425,7 @@ model Report {
   address                     String?
   villageOrTown               String?
   district                    String
-  state                       String         @default("Jharkhand")
+  state                       String         @default("Uttar Pradesh")
   estimatedAffectedPopulation Int            @default(0)
   firstObservedDate           DateTime?
   recurrence                  RecurrenceType @default(ONCE)
@@ -884,7 +884,7 @@ model Pilot {
   targetCommunity      String
   location             String
   district             String
-  state                String        @default("Jharkhand")
+  state                String        @default("Uttar Pradesh")
   startDate            DateTime
   endDate              DateTime?
   objectives           String
@@ -912,7 +912,7 @@ model Deployment {
   pilotId                String?
   location               String
   district               String
-  state                  String           @default("Jharkhand")
+  state                  String           @default("Uttar Pradesh")
   deploymentDate         DateTime         @default(now())
   responsibleOrgId       String
   operationalStatus      DeploymentStatus @default(ACTIVE)

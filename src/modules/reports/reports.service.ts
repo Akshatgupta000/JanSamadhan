@@ -3,6 +3,7 @@ import { NotFoundError, ForbiddenError, BadRequestError } from '../../common/err
 import { AuditService } from '../../common/utils/audit';
 import { JobDispatcher } from '../../jobs/job-dispatcher';
 import { ReportStatus, Visibility, Role } from '@prisma/client';
+import { STATE_CONFIG } from '../../config/geography';
 import crypto from 'crypto';
 
 export class ReportsService {
@@ -34,7 +35,7 @@ export class ReportsService {
           address: data.address,
           villageOrTown: data.villageOrTown,
           district: data.district,
-          state: data.state || 'Jharkhand',
+          state: data.state || STATE_CONFIG.name,
           estimatedAffectedPopulation: data.estimatedAffectedPopulation || 0,
           firstObservedDate: data.firstObservedDate ? new Date(data.firstObservedDate) : null,
           recurrence: data.recurrence || 'ONCE',

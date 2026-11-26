@@ -1,6 +1,6 @@
 /* ==========================================================================
    JanSamadhan Innovation Hub - Premium Design System Stylesheet
-   Designed for Government of Jharkhand - SIH 26043
+   Designed for Government of Uttar Pradesh - SIH 26043
    ========================================================================== */
 
 :root {
@@ -1432,7 +1432,7 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   SECTION 9: IMPACT AND JHARKHAND (MAP-LED)
+   SECTION 9: IMPACT AND UTTAR PRADESH (MAP-LED)
    ========================================================================== */
 .impact-section {
   background-color: var(--color-warm-ivory);
@@ -1448,6 +1448,7 @@ button, input, select, textarea {
   align-items: center;
 }
 
+.up-map-container,
 .jharkhand-map-container {
   background: var(--color-pure-white);
   border-radius: var(--radius-xl);

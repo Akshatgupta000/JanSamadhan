@@ -1,6 +1,7 @@
 import { prisma } from '../../config/database';
 import { NotFoundError, ForbiddenError } from '../../common/errors/app-error';
 import { OrgType, VerificationStatus } from '@prisma/client';
+import { STATE_CONFIG } from '../../config/geography';
 
 export class OrganizationsService {
   public static async list(filter: {
@@ -110,7 +111,7 @@ export class OrganizationsService {
         contactPhone: data.contactPhone,
         address: data.address,
         district: data.district,
-        state: data.state || 'Jharkhand',
+        state: data.state || STATE_CONFIG.name,
         latitude: data.latitude,
         longitude: data.longitude,
         areasOfExpertise: data.areasOfExpertise || [],

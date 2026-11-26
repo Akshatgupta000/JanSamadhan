@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { RecurrenceType, SeverityLevel, UrgencyLevel, Visibility } from '@prisma/client';
+import { STATE_CONFIG } from '../../config/geography';
 
 export const createReportSchema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters').max(200),
@@ -12,7 +13,7 @@ export const createReportSchema = z.object({
   address: z.string().optional(),
   villageOrTown: z.string().optional(),
   district: z.string().min(2, 'District is required'),
-  state: z.string().default('Jharkhand'),
+  state: z.string().default(STATE_CONFIG.name),
   estimatedAffectedPopulation: z.coerce.number().int().nonnegative().default(0),
   firstObservedDate: z.string().datetime().optional(),
   recurrence: z.nativeEnum(RecurrenceType).default(RecurrenceType.ONCE),

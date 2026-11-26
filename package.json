@@ -20,12 +20,13 @@
   "keywords": [
     "sih-26043",
     "jansamadhan",
-    "jharkhand",
+    "uttar-pradesh",
+    "lucknow",
     "innovation-lifecycle",
     "pgvector",
     "explainable-ai"
   ],
-  "author": "Department of Higher & Technical Education, Government of Jharkhand",
+  "author": "Department of Technical Education, Government of Uttar Pradesh / JanSamadhan Initiative",
   "license": "UNLICENSED",
   "dependencies": {
     "@aws-sdk/client-s3": "^3.658.0",

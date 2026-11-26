@@ -5,18 +5,18 @@ export const openApiSpec = {
     version: '1.0.0',
     description: `
 **Smart India Hackathon Problem Statement:** SIH 26043  
-**Organization:** Government of Jharkhand, Department of Higher & Technical Education  
+**Organization:** Government of Uttar Pradesh, Department of Technical Education  
 **Capstone Category:** Software / Smart Education  
 
 An explainable AI-powered problem intelligence, stakeholder matching, and innovation lifecycle management platform connecting:
-**Citizens → Government → Universities → Students and Faculty → Industry and Startups → Communities**
+**Citizens → Government → Universities → Students and Faculty → Industry and Startups → Communities across Uttar Pradesh**
 
 ### Complete Business Lifecycle
 \`REPORT → VALIDATE → AI UNDERSTAND → DETECT DUPLICATES → CLUSTER → PRIORITIZE → MATCH UNIVERSITIES → FORM TEAMS → SUBMIT PROPOSALS → MATCH INDUSTRY PARTNERS → EXECUTE PROJECT → RUN COMMUNITY PILOT → DEPLOY SOLUTION → MEASURE IMPACT\`
     `,
     contact: {
-      name: 'Department of Higher & Technical Education, Government of Jharkhand',
-      email: 'support@jansamadhan.jharkhand.gov.in',
+      name: 'Department of Technical Education, Government of Uttar Pradesh',
+      email: 'support@jansamadhan.up.gov.in',
     },
   },
   servers: [
@@ -92,9 +92,9 @@ An explainable AI-powered problem intelligence, stakeholder matching, and innova
                 type: 'object',
                 required: ['name', 'email', 'password'],
                 properties: {
-                  name: { type: 'string', example: 'Sunita Soren' },
-                  email: { type: 'string', example: 'sunita@jharkhand.example' },
-                  password: { type: 'string', example: 'Jharkhand@2026' },
+                  name: { type: 'string', example: 'Sunita Sharma' },
+                  email: { type: 'string', example: 'sunita@up.example' },
+                  password: { type: 'string', example: 'UP@2026' },
                   role: { type: 'string', enum: ['CITIZEN', 'STUDENT', 'FACULTY', 'INDUSTRY_PARTNER'], example: 'CITIZEN' },
                 },
               },
@@ -115,7 +115,7 @@ An explainable AI-powered problem intelligence, stakeholder matching, and innova
                 type: 'object',
                 required: ['email', 'password'],
                 properties: {
-                  email: { type: 'string', example: 'citizen@jharkhand.example' },
+                  email: { type: 'string', example: 'citizen@up.example' },
                   password: { type: 'string', example: 'Citizen@2026' },
                 },
               },
@@ -153,11 +153,11 @@ An explainable AI-powered problem intelligence, stakeholder matching, and innova
                 type: 'object',
                 required: ['title', 'description', 'domain', 'district'],
                 properties: {
-                  title: { type: 'string', example: 'Recurring Drinking Water Handpump Failure in Murhu' },
-                  description: { type: 'string', example: 'For the last three months, our village hand pumps stop working every few days and nearly 600 people depend on them.' },
+                  title: { type: 'string', example: 'Recurring Drinking Water Handpump Failure in Mohanlalganj' },
+                  description: { type: 'string', example: 'For the last three months, community hand pumps stop working every few days and nearly 600 people depend on them.' },
                   domain: { type: 'string', example: 'Water Management' },
                   subdomain: { type: 'string', example: 'Rural Drinking Water' },
-                  district: { type: 'string', example: 'Khunti' },
+                  district: { type: 'string', example: 'Lucknow' },
                   estimatedAffectedPopulation: { type: 'number', example: 600 },
                   publicSafetyConcern: { type: 'boolean', example: true },
                 },

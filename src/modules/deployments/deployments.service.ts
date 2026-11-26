@@ -2,6 +2,7 @@ import { prisma } from '../../config/database';
 import { NotFoundError } from '../../common/errors/app-error';
 import { AuditService } from '../../common/utils/audit';
 import { DeploymentStatus, Role } from '@prisma/client';
+import { STATE_CONFIG } from '../../config/geography';
 
 export class DeploymentsService {
   public static async create(data: {
@@ -26,7 +27,7 @@ export class DeploymentsService {
         pilotId: data.pilotId,
         location: data.location,
         district: data.district,
-        state: data.state || 'Jharkhand',
+        state: data.state || STATE_CONFIG.name,
         responsibleOrgId: data.responsibleOrgId,
         operationalStatus: data.operationalStatus || DeploymentStatus.ACTIVE,
         estimatedBeneficiaries: data.estimatedBeneficiaries || 0,

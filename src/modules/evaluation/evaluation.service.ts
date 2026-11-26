@@ -104,62 +104,62 @@ export class EvaluationService {
    * Compares (A) Keyword Matching vs (B) Embedding Similarity vs (C) Hybrid Semantic + Capability Scoring
    */
   public static async runComparativeExperiment(): Promise<ComparativeExperimentResult> {
-    // 1. Synthetic benchmark ground truth dataset of societal challenges in Jharkhand
+    // 1. Synthetic benchmark ground truth dataset of societal challenges in Uttar Pradesh
     const testCases = [
       {
         challenge: {
           domain: 'Water Management',
           subdomain: 'Rural Drinking Water',
           requiredExpertise: ['Civil Engineering', 'Water Resources', 'IoT Monitoring'],
-          district: 'Ranchi',
+          district: 'Lucknow',
         },
-        relevantUnivIds: ['univ-bit-mesra', 'univ-nit-jamshedpur'],
+        relevantUnivIds: ['univ-iit-kanpur', 'univ-mnnit-allahabad'],
       },
       {
         challenge: {
           domain: 'Agriculture',
           subdomain: 'Smart Irrigation & Soil',
           requiredExpertise: ['Agricultural Engineering', 'Agronomy', 'IoT Sensors'],
-          district: 'Hazaribagh',
+          district: 'Barabanki',
         },
-        relevantUnivIds: ['univ-bau-ranchi'],
+        relevantUnivIds: ['univ-csauat-kanpur'],
       },
       {
         challenge: {
           domain: 'Healthcare',
           subdomain: 'Rural Telemedicine',
           requiredExpertise: ['Biomedical Engineering', 'Telemedicine', 'Computer Science'],
-          district: 'Dhanbad',
+          district: 'Gorakhpur',
         },
-        relevantUnivIds: ['univ-iit-ism-dhanbad', 'univ-rims-ranchi'],
+        relevantUnivIds: ['univ-iit-bhu'],
       },
       {
         challenge: {
           domain: 'Sanitation',
           subdomain: 'Solid Waste Treatment',
           requiredExpertise: ['Environmental Engineering', 'Waste Management', 'Biotechnology'],
-          district: 'Jamshedpur',
+          district: 'Kanpur Nagar',
         },
-        relevantUnivIds: ['univ-nit-jamshedpur', 'univ-bit-mesra'],
+        relevantUnivIds: ['univ-mnnit-allahabad', 'univ-iit-kanpur'],
       },
     ];
 
-    // Benchmark sample test institutions
+    // Benchmark sample test institutions in Uttar Pradesh
     const institutions: UniversityCapabilityData[] = [
       {
-        id: 'univ-bit-mesra',
-        name: 'Birla Institute of Technology, Mesra',
-        district: 'Ranchi',
+        id: 'univ-iit-kanpur',
+        name: 'Indian Institute of Technology Kanpur',
+        district: 'Kanpur Nagar',
         departments: [
           { id: 'd1', name: 'Department of Civil Engineering', code: 'CIVIL' },
-          { id: 'd2', name: 'Department of Environmental Science', code: 'ENV' },
+          { id: 'd2', name: 'Department of Environmental Engineering', code: 'ENV' },
         ],
         facultyProfiles: [
           {
             id: 'f1',
             designation: 'Professor',
             expertiseAreas: ['Water Resources', 'Hydrology', 'IoT Monitoring'],
-            researchInterests: ['Rural Groundwater', 'Handpump telemetry'],
+            researchInterests: ['Rural Groundwater Rejuvenation', 'Handpump telemetry'],
             previousDeploymentCount: 4,
             publicationCount: 28,
           },
@@ -175,9 +175,9 @@ export class EvaluationService {
         verifiedSuccessCount: 3,
       },
       {
-        id: 'univ-nit-jamshedpur',
-        name: 'National Institute of Technology, Jamshedpur',
-        district: 'East Singhbhum',
+        id: 'univ-mnnit-allahabad',
+        name: 'Motilal Nehru National Institute of Technology',
+        district: 'Prayagraj',
         departments: [
           { id: 'd3', name: 'Department of Civil & Environmental Engineering', code: 'CEE' },
         ],
@@ -202,9 +202,9 @@ export class EvaluationService {
         verifiedSuccessCount: 2,
       },
       {
-        id: 'univ-bau-ranchi',
-        name: 'Birsa Agricultural University',
-        district: 'Ranchi',
+        id: 'univ-csauat-kanpur',
+        name: 'Chandra Shekhar Azad University of Agriculture & Technology',
+        district: 'Kanpur Nagar',
         departments: [
           { id: 'd4', name: 'Faculty of Agricultural Engineering', code: 'AGRI' },
         ],
@@ -229,12 +229,12 @@ export class EvaluationService {
         verifiedSuccessCount: 5,
       },
       {
-        id: 'univ-iit-ism-dhanbad',
-        name: 'IIT (ISM) Dhanbad',
-        district: 'Dhanbad',
+        id: 'univ-iit-bhu',
+        name: 'Indian Institute of Technology (BHU) Varanasi',
+        district: 'Varanasi',
         departments: [
           { id: 'd5', name: 'Department of Computer Science & Engineering', code: 'CSE' },
-          { id: 'd6', name: 'Department of Environmental Science', code: 'ENV' },
+          { id: 'd6', name: 'Department of Biomedical Engineering', code: 'BME' },
         ],
         facultyProfiles: [
           {
@@ -313,7 +313,7 @@ export class EvaluationService {
 
     const result: ComparativeExperimentResult = {
       experimentId: `exp-${Date.now()}`,
-      dataset: 'SIH-26043-Jharkhand-Benchmark-v1 (Rural Sanitation, Water, Agri, Health)',
+      dataset: 'SIH-26043-UP-Benchmark-v1 (Rural Sanitation, Water, Agri, Health)',
       sampleSize: testCases.length,
       methods: {
         keywordMatching: {

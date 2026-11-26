@@ -92,7 +92,7 @@ describe('JanSamadhan Innovation Hub API Integration Tests', () => {
       vi.spyOn(prisma.user, 'findUnique').mockResolvedValueOnce({
         id: 'user-123',
         name: 'Sunita Soren',
-        email: 'sunita@jharkhand.example',
+        email: 'sunita@up.example',
         passwordHash: mockPasswordHash,
         accountStatus: 'ACTIVE',
         roles: [{ id: 'r1', userId: 'user-123', role: Role.CITIZEN, assignedAt: new Date(), assignedBy: null }],
@@ -105,7 +105,7 @@ describe('JanSamadhan Innovation Hub API Integration Tests', () => {
       const res = await request(app)
         .post('/api/v1/auth/login')
         .send({
-          email: 'sunita@jharkhand.example',
+          email: 'sunita@up.example',
           password: 'Citizen@2026',
         });
 
@@ -113,7 +113,7 @@ describe('JanSamadhan Innovation Hub API Integration Tests', () => {
       expect(res.body.success).toBe(true);
       expect(res.body.data.tokens.accessToken).toBeDefined();
       expect(res.body.data.tokens.refreshToken).toBeDefined();
-      expect(res.body.data.user.email).toBe('sunita@jharkhand.example');
+      expect(res.body.data.user.email).toBe('sunita@up.example');
     });
 
     it('POST /api/v1/auth/refresh should rotate refresh token and return new token pair', async () => {
@@ -128,7 +128,7 @@ describe('JanSamadhan Innovation Hub API Integration Tests', () => {
         revokedAt: null,
         user: {
           id: 'user-123',
-          email: 'sunita@jharkhand.example',
+          email: 'sunita@up.example',
           roles: [{ role: Role.CITIZEN }],
         },
       } as any);
@@ -148,14 +148,14 @@ describe('JanSamadhan Innovation Hub API Integration Tests', () => {
     it('GET /api/v1/auth/me should return authenticated user details', async () => {
       const validToken = JwtUtil.signAccessToken({
         userId: 'user-123',
-        email: 'sunita@jharkhand.example',
+        email: 'sunita@up.example',
         roles: [Role.CITIZEN],
       });
 
       const mockUser = {
         id: 'user-123',
         name: 'Sunita Soren',
-        email: 'sunita@jharkhand.example',
+        email: 'sunita@up.example',
         accountStatus: 'ACTIVE',
         roles: [{ role: Role.CITIZEN }],
         orgMemberships: [],
@@ -172,7 +172,7 @@ describe('JanSamadhan Innovation Hub API Integration Tests', () => {
 
       expect(res.status).toBe(200);
       expect(res.body.success).toBe(true);
-      expect(res.body.data.email).toBe('sunita@jharkhand.example');
+      expect(res.body.data.email).toBe('sunita@up.example');
     });
 
     it('GET /api/v1/auth/me should fail with 401 if unauthenticated', async () => {
@@ -186,13 +186,13 @@ describe('JanSamadhan Innovation Hub API Integration Tests', () => {
     it('POST /api/v1/reports should create a report and generate reference number', async () => {
       const citizenToken = JwtUtil.signAccessToken({
         userId: 'user-citizen',
-        email: 'citizen@jharkhand.example',
+        email: 'citizen@up.example',
         roles: [Role.CITIZEN],
       });
 
       vi.spyOn(prisma.user, 'findUnique').mockResolvedValueOnce({
         id: 'user-citizen',
-        email: 'citizen@jharkhand.example',
+        email: 'citizen@up.example',
         accountStatus: 'ACTIVE',
         roles: [{ role: Role.CITIZEN }],
         orgMemberships: [],
@@ -205,9 +205,9 @@ describe('JanSamadhan Innovation Hub API Integration Tests', () => {
               id: 'rep-uuid-1',
               referenceNumber: 'JS-2026-TEST1',
               title: 'Broken Hand Pump in Village',
-              description: 'The main handpump in Murhu village has stopped working for three weeks.',
+              description: 'The main handpump in Mohanlalganj village has stopped working for three weeks.',
               domain: 'Water Management',
-              district: 'Khunti',
+              district: 'Lucknow',
               status: 'SUBMITTED',
             }),
           },
@@ -227,9 +227,9 @@ describe('JanSamadhan Innovation Hub API Integration Tests', () => {
         .set('Authorization', `Bearer ${citizenToken}`)
         .send({
           title: 'Broken Hand Pump in Village',
-          description: 'The main handpump in Murhu village has stopped working for three weeks.',
+          description: 'The main handpump in Mohanlalganj village has stopped working for three weeks.',
           domain: 'Water Management',
-          district: 'Khunti',
+          district: 'Lucknow',
           estimatedAffectedPopulation: 600,
         });
 
@@ -241,13 +241,13 @@ describe('JanSamadhan Innovation Hub API Integration Tests', () => {
     it('POST /api/v1/reports/:id/validate should forbid CITIZEN role from validating reports', async () => {
       const citizenToken = JwtUtil.signAccessToken({
         userId: 'user-citizen',
-        email: 'citizen@jharkhand.example',
+        email: 'citizen@up.example',
         roles: [Role.CITIZEN],
       });
 
       vi.spyOn(prisma.user, 'findUnique').mockResolvedValueOnce({
         id: 'user-citizen',
-        email: 'citizen@jharkhand.example',
+        email: 'citizen@up.example',
         accountStatus: 'ACTIVE',
         roles: [{ role: Role.CITIZEN }],
         orgMemberships: [],
@@ -266,13 +266,13 @@ describe('JanSamadhan Innovation Hub API Integration Tests', () => {
     it('POST /api/v1/reports/:id/validate should permit GOVERNMENT_OFFICER to validate report', async () => {
       const officerToken = JwtUtil.signAccessToken({
         userId: 'user-officer',
-        email: 'officer@jharkhand.gov.in',
+        email: 'officer@up.gov.in',
         roles: [Role.GOVERNMENT_OFFICER],
       });
 
       vi.spyOn(prisma.user, 'findUnique').mockResolvedValueOnce({
         id: 'user-officer',
-        email: 'officer@jharkhand.gov.in',
+        email: 'officer@up.gov.in',
         accountStatus: 'ACTIVE',
         roles: [{ role: Role.GOVERNMENT_OFFICER }],
         orgMemberships: [],
@@ -363,13 +363,13 @@ describe('JanSamadhan Innovation Hub API Integration Tests', () => {
     it('POST /api/v1/reports/:id/priority/decision should require reason when overriding priority', async () => {
       const officerToken = JwtUtil.signAccessToken({
         userId: 'user-officer',
-        email: 'officer@jharkhand.gov.in',
+        email: 'officer@up.gov.in',
         roles: [Role.GOVERNMENT_OFFICER],
       });
 
       vi.spyOn(prisma.user, 'findUnique').mockResolvedValueOnce({
         id: 'user-officer',
-        email: 'officer@jharkhand.gov.in',
+        email: 'officer@up.gov.in',
         accountStatus: 'ACTIVE',
         roles: [{ role: Role.GOVERNMENT_OFFICER }],
         orgMemberships: [],
@@ -413,7 +413,7 @@ describe('JanSamadhan Innovation Hub API Integration Tests', () => {
             title: 'Nearby Tube Well Failure',
             description: 'Adjacent village water point broken',
             domain: 'Water Management',
-            district: 'Khunti',
+            district: 'Lucknow',
             estimatedAffectedPopulation: 800,
             status: 'VALIDATED',
             createdAt: new Date(),
@@ -443,9 +443,9 @@ describe('JanSamadhan Innovation Hub API Integration Tests', () => {
           departmentScore: 80.0,
           whyRecommended: 'Civil Engineering Dept + Certified Water Lab',
           university: {
-            id: 'univ-bit',
-            name: 'BIT Mesra',
-            district: 'Ranchi',
+            id: 'univ-iitk',
+            name: 'IIT Kanpur',
+            district: 'Kanpur Nagar',
             departments: [],
             laboratories: [],
           },
@@ -552,13 +552,13 @@ describe('JanSamadhan Innovation Hub API Integration Tests', () => {
     it('PATCH /api/v1/impact/:id/verify should record verified impact decision by government officer', async () => {
       const officerToken = JwtUtil.signAccessToken({
         userId: 'user-officer',
-        email: 'officer@jharkhand.gov.in',
+        email: 'officer@up.gov.in',
         roles: [Role.GOVERNMENT_OFFICER],
       });
 
       vi.spyOn(prisma.user, 'findUnique').mockResolvedValueOnce({
         id: 'user-officer',
-        email: 'officer@jharkhand.gov.in',
+        email: 'officer@up.gov.in',
         accountStatus: 'ACTIVE',
         roles: [{ role: Role.GOVERNMENT_OFFICER }],
         orgMemberships: [],
@@ -588,7 +588,7 @@ describe('JanSamadhan Innovation Hub API Integration Tests', () => {
         .set('Authorization', `Bearer ${officerToken}`)
         .send({
           decision: 'VERIFIED',
-          notes: 'Field verified in Murhu block. Sustainable community outcomes confirmed.',
+          notes: 'Field verified in Mohanlalganj block. Sustainable community outcomes confirmed.',
         });
 
       expect(res.status).toBe(200);
@@ -599,13 +599,13 @@ describe('JanSamadhan Innovation Hub API Integration Tests', () => {
     it('GET /api/v1/analytics/overview should return state-wide intelligence counts', async () => {
       const officerToken = JwtUtil.signAccessToken({
         userId: 'user-officer',
-        email: 'officer@jharkhand.gov.in',
+        email: 'officer@up.gov.in',
         roles: [Role.GOVERNMENT_OFFICER],
       });
 
       vi.spyOn(prisma.user, 'findUnique').mockResolvedValueOnce({
         id: 'user-officer',
-        email: 'officer@jharkhand.gov.in',
+        email: 'officer@up.gov.in',
         accountStatus: 'ACTIVE',
         roles: [{ role: Role.GOVERNMENT_OFFICER }],
         orgMemberships: [],
@@ -639,13 +639,13 @@ describe('JanSamadhan Innovation Hub API Integration Tests', () => {
     it('GET /api/v1/audit should return append-only audit events for authorized officers', async () => {
       const officerToken = JwtUtil.signAccessToken({
         userId: 'user-officer',
-        email: 'officer@jharkhand.gov.in',
+        email: 'officer@up.gov.in',
         roles: [Role.GOVERNMENT_OFFICER],
       });
 
       vi.spyOn(prisma.user, 'findUnique').mockResolvedValueOnce({
         id: 'user-officer',
-        email: 'officer@jharkhand.gov.in',
+        email: 'officer@up.gov.in',
         accountStatus: 'ACTIVE',
         roles: [{ role: Role.GOVERNMENT_OFFICER }],
         orgMemberships: [],

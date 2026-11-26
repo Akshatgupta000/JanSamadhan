@@ -41,7 +41,7 @@ describe('Role & Authorization Policy Unit Tests', () => {
     const req: any = {
       user: {
         id: 'officer-id',
-        email: 'officer@jharkhand.gov.in',
+        email: 'officer@up.gov.in',
         roles: [Role.GOVERNMENT_OFFICER],
       },
     };

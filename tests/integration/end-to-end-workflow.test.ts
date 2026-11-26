@@ -32,13 +32,13 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
   const mockIndustryId = 'user-industry-01';
   const mockAdminId = 'user-admin-01';
 
-  const mockReportId = 'rep-khunti-water-01';
-  const mockClusterId = 'cluster-khunti-01';
-  const mockChallengeId = 'chal-khunti-water-01';
+  const mockReportId = 'rep-lucknow-water-01';
+  const mockClusterId = 'cluster-lucknow-01';
+  const mockChallengeId = 'chal-lucknow-water-01';
   const mockTeamId = 'team-jalrakshak-01';
   const mockProposalId = 'prop-jalrakshak-01';
   const mockProjectId = 'proj-jalrakshak-01';
-  const mockImpactId = 'impact-khunti-01';
+  const mockImpactId = 'impact-lucknow-01';
 
   beforeAll(async () => {
     app = createApp();
@@ -46,31 +46,31 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
 
     citizenToken = JwtUtil.signAccessToken({
       userId: mockCitizenId,
-      email: 'citizen.khunti@jharkhand.example',
+      email: 'citizen.mohanlalganj@up.example',
       roles: [Role.CITIZEN],
     });
 
     officerToken = JwtUtil.signAccessToken({
       userId: mockOfficerId,
-      email: 'officer.water@jharkhand.gov.in',
+      email: 'officer.lucknow@up.gov.in',
       roles: [Role.GOVERNMENT_OFFICER],
     });
 
     facultyToken = JwtUtil.signAccessToken({
       userId: mockFacultyId,
-      email: 'prof.kumar@bitmesra.ac.in',
+      email: 'prof.singh@iitk.ac.in',
       roles: [Role.FACULTY],
     });
 
     industryToken = JwtUtil.signAccessToken({
       userId: mockIndustryId,
-      email: 'csr.lead@tatasteel.example',
+      email: 'contact@jalshakti.example',
       roles: [Role.INDUSTRY_PARTNER],
     });
 
     adminToken = JwtUtil.signAccessToken({
       userId: mockAdminId,
-      email: 'admin@jansamadhan.jharkhand.gov.in',
+      email: 'admin@jansamadhan.up.gov.in',
       roles: [Role.PLATFORM_ADMIN],
     });
   });
@@ -84,19 +84,19 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
       const email = args.where.email;
 
       let matchedRole: Role = Role.CITIZEN;
-      let matchedEmail = 'citizen.khunti@jharkhand.example';
-      if (id === mockOfficerId || email === 'officer.water@jharkhand.gov.in') {
+      let matchedEmail = 'citizen.mohanlalganj@up.example';
+      if (id === mockOfficerId || email === 'officer.lucknow@up.gov.in') {
         matchedRole = Role.GOVERNMENT_OFFICER;
-        matchedEmail = 'officer.water@jharkhand.gov.in';
-      } else if (id === mockFacultyId || email === 'prof.kumar@bitmesra.ac.in') {
+        matchedEmail = 'officer.lucknow@up.gov.in';
+      } else if (id === mockFacultyId || email === 'prof.singh@iitk.ac.in') {
         matchedRole = Role.FACULTY;
-        matchedEmail = 'prof.kumar@bitmesra.ac.in';
-      } else if (id === mockIndustryId || email === 'csr.lead@tatasteel.example') {
+        matchedEmail = 'prof.singh@iitk.ac.in';
+      } else if (id === mockIndustryId || email === 'contact@jalshakti.example') {
         matchedRole = Role.INDUSTRY_PARTNER;
-        matchedEmail = 'csr.lead@tatasteel.example';
-      } else if (id === mockAdminId || email === 'admin@jansamadhan.jharkhand.gov.in') {
+        matchedEmail = 'contact@jalshakti.example';
+      } else if (id === mockAdminId || email === 'admin@jansamadhan.up.gov.in') {
         matchedRole = Role.PLATFORM_ADMIN;
-        matchedEmail = 'admin@jansamadhan.jharkhand.gov.in';
+        matchedEmail = 'admin@jansamadhan.up.gov.in';
       }
 
       return {
@@ -106,7 +106,7 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
         passwordHash: sharedPasswordHash,
         accountStatus: 'ACTIVE',
         roles: [{ role: matchedRole }],
-        orgMemberships: [{ organizationId: 'org-bit-mesra' }],
+        orgMemberships: [{ organizationId: 'org-iit-kanpur' }],
       } as any;
     });
   });
@@ -119,14 +119,14 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
     const loginRes = await request(app)
       .post('/api/v1/auth/login')
       .send({
-        email: 'citizen.khunti@jharkhand.example',
+        email: 'citizen.mohanlalganj@up.example',
         password: 'CitizenSecure@2026',
       });
 
     expect(loginRes.status).toBe(200);
     expect(loginRes.body.success).toBe(true);
     expect(loginRes.body.data.tokens.accessToken).toBeDefined();
-    expect(loginRes.body.data.user.email).toBe('citizen.khunti@jharkhand.example');
+    expect(loginRes.body.data.user.email).toBe('citizen.mohanlalganj@up.example');
   });
 
   // Step 2: The citizen submits a rural drinking-water problem with description, location, evidence
@@ -137,14 +137,14 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
           create: vi.fn().mockResolvedValue({
             id: mockReportId,
             referenceNumber: 'JS-2026-WTR01',
-            title: 'Severe Arsenic and Fluoride Contamination in Murhu Handpumps',
-            description: 'Three deep borewells in Murhu block are discharging contaminated reddish water.',
+            title: 'Severe Fluoride Contamination in Mohanlalganj Handpumps',
+            description: 'Three deep borewells in Mohanlalganj block are discharging contaminated groundwater.',
             domain: 'Water Management',
             subdomain: 'Rural Drinking Water',
-            district: 'Khunti',
-            state: 'Jharkhand',
-            latitude: 23.0784,
-            longitude: 85.2789,
+            district: 'Lucknow',
+            state: 'Uttar Pradesh',
+            latitude: 26.6715,
+            longitude: 80.9852,
             estimatedAffectedPopulation: 1450,
             status: ReportStatus.SUBMITTED,
           }),
@@ -164,13 +164,13 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
       .post('/api/v1/reports')
       .set('Authorization', `Bearer ${citizenToken}`)
       .send({
-        title: 'Severe Arsenic and Fluoride Contamination in Murhu Handpumps',
-        description: 'Three deep borewells in Murhu block are discharging contaminated reddish water.',
+        title: 'Severe Fluoride Contamination in Mohanlalganj Handpumps',
+        description: 'Three deep borewells in Mohanlalganj block are discharging contaminated groundwater.',
         domain: 'Water Management',
         subdomain: 'Rural Drinking Water',
-        district: 'Khunti',
-        latitude: 23.0784,
-        longitude: 85.2789,
+        district: 'Lucknow',
+        latitude: 26.6715,
+        longitude: 80.9852,
         estimatedAffectedPopulation: 1450,
         publicSafetyConcern: true,
       });
@@ -185,9 +185,9 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
     vi.spyOn(prisma.report, 'findUnique').mockResolvedValueOnce({
       id: mockReportId,
       referenceNumber: 'JS-2026-WTR01',
-      title: 'Severe Arsenic and Fluoride Contamination in Murhu Handpumps',
+      title: 'Severe Fluoride Contamination in Mohanlalganj Handpumps',
       domain: 'Water Management',
-      district: 'Khunti',
+      district: 'Lucknow',
       status: ReportStatus.SUBMITTED,
       visibility: 'PUBLIC',
       estimatedAffectedPopulation: 1450,
@@ -238,15 +238,15 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
     vi.spyOn(prisma.reportEmbedding, 'findMany').mockResolvedValueOnce([
       {
         id: 'emb-02',
-        reportId: 'rep-khunti-water-02',
+        reportId: 'rep-lucknow-water-02',
         embeddingJson: new Array(768).fill(0.2), // Identical -> 1.0 similarity
         report: {
-          id: 'rep-khunti-water-02',
+          id: 'rep-lucknow-water-02',
           referenceNumber: 'JS-2026-WTR02',
-          title: 'Fluoride Poisoning in Murhu Block School Water Source',
+          title: 'Fluoride Poisoning in Mohanlalganj Block School Water Source',
           description: 'High fluoride concentration causing skeletal symptoms in children.',
           domain: 'Water Management',
-          district: 'Khunti',
+          district: 'Lucknow',
           estimatedAffectedPopulation: 850,
           status: ReportStatus.SUBMITTED,
           createdAt: new Date(),
@@ -265,7 +265,7 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
   it('Step 7: Government officer creates a Problem Cluster with deduplicated population', async () => {
     vi.spyOn(prisma.report, 'findMany').mockResolvedValueOnce([
       { id: mockReportId, estimatedAffectedPopulation: 1450 } as any,
-      { id: 'rep-khunti-water-02', estimatedAffectedPopulation: 850 } as any,
+      { id: 'rep-lucknow-water-02', estimatedAffectedPopulation: 850 } as any,
     ]);
 
     vi.spyOn(prisma, '$transaction').mockImplementation(async (callback: any) => {
@@ -273,15 +273,15 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
         problemCluster: {
           create: vi.fn().mockResolvedValue({
             id: mockClusterId,
-            name: 'Khunti Groundwater Quality Crisis Cluster',
+            name: 'Lucknow Groundwater Quality Crisis Cluster',
             domain: 'Water Management',
-            district: 'Khunti',
+            district: 'Lucknow',
             status: ClusterStatus.PROPOSED,
             rawTotalPopulation: 2300,
             deduplicatedPopulation: 2000,
             members: [
               { reportId: mockReportId, similarityScore: 0.94 },
-              { reportId: 'rep-khunti-water-02', similarityScore: 0.91 },
+              { reportId: 'rep-lucknow-water-02', similarityScore: 0.91 },
             ],
           }),
         },
@@ -293,10 +293,10 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
       .post('/api/v1/clusters')
       .set('Authorization', `Bearer ${officerToken}`)
       .send({
-        name: 'Khunti Groundwater Quality Crisis Cluster',
+        name: 'Lucknow Groundwater Quality Crisis Cluster',
         domain: 'Water Management',
-        district: 'Khunti',
-        reportIds: [mockReportId, 'rep-khunti-water-02'],
+        district: 'Lucknow',
+        reportIds: [mockReportId, 'rep-lucknow-water-02'],
       });
 
     expect(res.status).toBe(201);
@@ -345,7 +345,7 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
             reportId: mockReportId,
             decisionType: 'ACCEPTED',
             finalPriority: SeverityLevel.CRITICAL,
-            officerReason: 'Confirmed critical health hazards from Khunti District Public Health Office',
+            officerReason: 'Confirmed critical health hazards from Lucknow District Public Health Office',
           }),
         },
         report: { update: vi.fn().mockResolvedValue({}) },
@@ -359,7 +359,7 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
       .send({
         decisionType: 'ACCEPTED',
         finalPriority: SeverityLevel.CRITICAL,
-        reason: 'Confirmed critical health hazards from Khunti District Public Health Office',
+        reason: 'Confirmed critical health hazards from Lucknow District Public Health Office',
       });
 
     expect(res.status).toBe(200);
@@ -387,7 +387,7 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
     const valRes = await request(app)
       .post(`/api/v1/reports/${mockReportId}/validate`)
       .set('Authorization', `Bearer ${officerToken}`)
-      .send({ notes: 'Validated following field inspection in Murhu block.' });
+      .send({ notes: 'Validated following field inspection in Mohanlalganj block.' });
 
     expect(valRes.status).toBe(200);
     expect(valRes.body.data.report.status).toBe('VALIDATED');
@@ -399,9 +399,9 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
           create: vi.fn().mockResolvedValue({
             id: mockChallengeId,
             referenceNumber: 'CHAL-2026-WTR01',
-            title: 'Khunti Low-Cost Solar-Powered Arsenic & Fluoride Remediation Challenge',
+            title: 'Lucknow Low-Cost Solar-Powered Fluoride Remediation Challenge',
             domain: 'Water Management',
-            district: 'Khunti',
+            district: 'Lucknow',
             sourceReportId: mockReportId,
             status: ChallengeStatus.OPEN,
           }),
@@ -415,10 +415,10 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
       .post('/api/v1/challenges')
       .set('Authorization', `Bearer ${officerToken}`)
       .send({
-        title: 'Khunti Low-Cost Solar-Powered Arsenic & Fluoride Remediation Challenge',
+        title: 'Lucknow Low-Cost Solar-Powered Fluoride Remediation Challenge',
         description: 'Design robust decentralized filtration units for rural drinking water points.',
         domain: 'Water Management',
-        district: 'Khunti',
+        district: 'Lucknow',
         sourceReportId: mockReportId,
         requiredExpertise: ['Chemical Engineering', 'Water Filtration', 'Solar IoT'],
       });
@@ -431,9 +431,9 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
   it('Step 11 & 12: Matching engine computes explainable university rankings with evidence', async () => {
     vi.spyOn(prisma.universityRecommendation, 'findMany').mockResolvedValueOnce([
       {
-        id: 'rec-bit-01',
+        id: 'rec-iitk-01',
         challengeId: mockChallengeId,
-        universityId: 'org-bit-mesra',
+        universityId: 'org-iit-kanpur',
         totalScore: 91.5,
         rank: 1,
         scoreCoverage: 1.0,
@@ -445,9 +445,9 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
         geographicScore: 90.0,
         whyRecommended: 'Top ranked in Environmental & Civil Engineering with certified Water Quality Testing Laboratory',
         university: {
-          id: 'org-bit-mesra',
-          name: 'Birla Institute of Technology (BIT) Mesra',
-          district: 'Ranchi',
+          id: 'org-iit-kanpur',
+          name: 'Indian Institute of Technology (IIT) Kanpur',
+          district: 'Varanasi',
           departments: [{ name: 'Civil and Environmental Engineering' }],
           laboratories: [{ name: 'Advanced Environmental & Water Quality Testing Lab' }],
         },
@@ -466,8 +466,8 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
   // Step 13 & 14: University accepts challenge, forms team, assigns faculty mentor
   it('Step 13 & 14: University forms student-faculty team JalRakshak for the challenge', async () => {
     vi.spyOn(prisma.organization, 'findUnique').mockResolvedValueOnce({
-      id: 'org-bit-mesra',
-      name: 'Birla Institute of Technology (BIT) Mesra',
+      id: 'org-iit-kanpur',
+      name: 'Indian Institute of Technology (IIT) Kanpur',
     } as any);
 
     vi.spyOn(prisma, '$transaction').mockImplementation(async (callback: any) => {
@@ -477,14 +477,14 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
             id: mockTeamId,
             name: 'JalRakshak Innovation Unit',
             challengeId: mockChallengeId,
-            universityId: 'org-bit-mesra',
+            universityId: 'org-iit-kanpur',
             createdById: mockFacultyId,
             status: 'ACTIVE',
             members: [
               { userId: mockFacultyId, role: 'FACULTY_MENTOR' },
               { userId: 'user-student-01', role: 'STUDENT_LEAD' },
             ],
-            university: { id: 'org-bit-mesra', name: 'BIT Mesra' },
+            university: { id: 'org-iit-kanpur', name: 'IIT Kanpur' },
           }),
         },
         auditEvent: { create: vi.fn().mockResolvedValue({}) },
@@ -497,7 +497,7 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
       .send({
         name: 'JalRakshak Innovation Unit',
         challengeId: mockChallengeId,
-        universityId: 'org-bit-mesra',
+        universityId: 'org-iit-kanpur',
       });
 
     expect(res.status).toBe(201);
@@ -558,7 +558,7 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
       title: 'Decentralized Solar-Powered Arsenic Adsorption',
       challengeId: mockChallengeId,
       teamId: mockTeamId,
-      challenge: { title: 'Khunti Remediation Challenge' },
+      challenge: { title: 'Lucknow Remediation Challenge' },
     } as any);
 
     vi.spyOn(prisma, '$transaction').mockImplementation(async (callback: any) => {
@@ -613,7 +613,7 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
             projectId: mockProjectId,
             fromIrl: IRL.IRL_1,
             toIrl: IRL.IRL_2,
-            reason: 'Bench-scale adsorption isotherms confirmed in BIT Mesra water laboratory',
+            reason: 'Bench-scale adsorption isotherms confirmed in IIT Kanpur water laboratory',
           }),
         },
         auditEvent: { create: vi.fn().mockResolvedValue({}) },
@@ -625,7 +625,7 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
       .set('Authorization', `Bearer ${facultyToken}`)
       .send({
         targetIrl: IRL.IRL_2,
-        reason: 'Bench-scale adsorption isotherms confirmed in BIT Mesra water laboratory',
+        reason: 'Bench-scale adsorption isotherms confirmed in IIT Kanpur water laboratory',
         evidenceSummary: 'Spectrophotometer readings show 96% reduction in dissolved arsenic.',
       });
 
@@ -640,14 +640,14 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
       {
         id: 'ind-rec-01',
         challengeId: mockChallengeId,
-        industryOrgId: 'org-tatasteel',
+        industryOrgId: 'org-jalshakti',
         totalScore: 89.0,
         rank: 1,
-        whyRecommended: 'Rural drinking water CSR mandate in Khunti district and IoT fabrication facilities',
+        whyRecommended: 'Rural drinking water CSR mandate in Lucknow district and IoT fabrication facilities',
         industryOrg: {
-          id: 'org-tatasteel',
-          name: 'Tata Steel Rural Development Society (TSRDS)',
-          district: 'Jamshedpur',
+          id: 'org-jalshakti',
+          name: 'JalShakti Innovations Pvt Ltd',
+          district: 'Lucknow',
         },
       },
     ] as any);
@@ -658,15 +658,15 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
 
     // Create Collaboration Offer
     vi.spyOn(prisma.organization, 'findUnique').mockResolvedValueOnce({
-      id: 'org-tatasteel',
-      name: 'Tata Steel Rural Development Society',
+      id: 'org-jalshakti',
+      name: 'JalShakti Innovations Pvt Ltd',
     } as any);
 
     vi.spyOn(prisma.collaboration, 'create').mockResolvedValueOnce({
       id: 'collab-01',
       challengeId: mockChallengeId,
       projectId: mockProjectId,
-      industryOrgId: 'org-tatasteel',
+      industryOrgId: 'org-jalshakti',
       collaborationType: 'FUNDING',
       status: CollaborationStatus.PROPOSED,
     } as any);
@@ -679,7 +679,7 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
       .send({
         challengeId: mockChallengeId,
         projectId: mockProjectId,
-        industryOrgId: 'org-tatasteel',
+        industryOrgId: 'org-jalshakti',
         proposedByType: 'INDUSTRY',
         collaborationType: 'FUNDING',
         description: 'CSR capital grant for village filtration skids and solar telemetry modules.',
@@ -691,18 +691,18 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
   });
 
   // Step 18: Project records community pilot and deployment evidence
-  it('Step 18: Project records community pilot in Murhu block and active deployment record', async () => {
+  it('Step 18: Project records community pilot in Mohanlalganj block and active deployment record', async () => {
     vi.spyOn(prisma.project, 'findUnique').mockResolvedValueOnce({
       id: mockProjectId,
       status: 'ACTIVE',
     } as any);
 
     vi.spyOn(prisma.pilot, 'create').mockResolvedValueOnce({
-      id: 'pilot-khunti-01',
+      id: 'pilot-lucknow-01',
       projectId: mockProjectId,
-      targetCommunity: 'Murhu Tribal Gram Sabha',
-      location: 'Murhu Village Panchayat Kendra',
-      district: 'Khunti',
+      targetCommunity: 'Mohanlalganj Gram Sabha',
+      location: 'Mohanlalganj Gram Panchayat Kendra',
+      district: 'Lucknow',
       status: 'ACTIVE',
     } as any);
 
@@ -712,16 +712,16 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
       .post(`/api/v1/projects/${mockProjectId}/pilots`)
       .set('Authorization', `Bearer ${facultyToken}`)
       .send({
-        targetCommunity: 'Murhu Tribal Gram Sabha',
-        location: 'Murhu Village Panchayat Kendra',
-        district: 'Khunti',
+        targetCommunity: 'Mohanlalganj Gram Sabha',
+        location: 'Mohanlalganj Gram Panchayat Kendra',
+        district: 'Lucknow',
         startDate: '2026-09-01T00:00:00Z',
         endDate: '2026-10-15T00:00:00Z',
         objectives: 'Turbidity < 1 NTU, Arsenic < 0.01 mg/L for 45 continuous days',
       });
 
     expect(pilotRes.status).toBe(201);
-    expect(pilotRes.body.data.location).toBe('Murhu Village Panchayat Kendra');
+    expect(pilotRes.body.data.location).toBe('Mohanlalganj Gram Panchayat Kendra');
 
     // Create Deployment
     vi.spyOn(prisma.project, 'findUnique').mockResolvedValueOnce({
@@ -730,10 +730,10 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
     } as any);
 
     vi.spyOn(prisma.deployment, 'create').mockResolvedValueOnce({
-      id: 'dep-khunti-01',
+      id: 'dep-lucknow-01',
       projectId: mockProjectId,
-      location: 'Murhu Block, Khunti District',
-      district: 'Khunti',
+      location: 'Mohanlalganj Block, Lucknow District',
+      district: 'Lucknow',
       operationalStatus: 'ACTIVE',
       verifiedBeneficiaries: 3920,
     } as any);
@@ -745,11 +745,11 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
       .set('Authorization', `Bearer ${facultyToken}`)
       .send({
         projectId: mockProjectId,
-        responsibleOrgId: 'org-bit-mesra',
-        location: 'Murhu Block, Khunti District',
-        district: 'Khunti',
-        latitude: 23.0784,
-        longitude: 85.2789,
+        responsibleOrgId: 'org-iit-kanpur',
+        location: 'Mohanlalganj Block, Lucknow District',
+        district: 'Lucknow',
+        latitude: 26.6715,
+        longitude: 80.9852,
         verifiedBeneficiaries: 3920,
       });
 
@@ -761,7 +761,7 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
   it('Step 19: Impact engine calculates 5-factor verified social impact score', async () => {
     vi.spyOn(prisma.project, 'findUnique').mockResolvedValueOnce({
       id: mockProjectId,
-      deployments: [{ id: 'dep-khunti-01' }],
+      deployments: [{ id: 'dep-lucknow-01' }],
     } as any);
 
     vi.spyOn(prisma, '$transaction').mockImplementation(async (callback: any) => {
@@ -821,7 +821,7 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
       .set('Authorization', `Bearer ${officerToken}`)
       .send({
         decision: 'VERIFIED',
-        notes: 'Water quality tests in Murhu confirm compliance with BIS 10500 drinking water norms.',
+        notes: 'Water quality tests in Mohanlalganj confirm compliance with BIS 10500 drinking water norms.',
       });
 
     expect(res.status).toBe(200);
@@ -869,12 +869,12 @@ describe('JanSamadhan Innovation Hub - 22-Step End-to-End Acceptance Test (Secti
         {
           id: 'rev-01',
           action: 'VALIDATE',
-          notes: 'Validated following field inspection in Murhu block.',
-          reviewer: { id: mockOfficerId, name: 'Sanjay Kumar Verma', email: 'officer.water@jharkhand.gov.in' },
+          notes: 'Validated following field inspection in Mohanlalganj block.',
+          reviewer: { id: mockOfficerId, name: 'Sanjay Kumar Verma', email: 'officer.lucknow@up.gov.in' },
         },
       ],
       challengesDerived: [
-        { id: mockChallengeId, referenceNumber: 'CHAL-2026-WTR01', title: 'Khunti Challenge', status: 'OPEN' },
+        { id: mockChallengeId, referenceNumber: 'CHAL-2026-WTR01', title: 'Lucknow Challenge', status: 'OPEN' },
       ],
     } as any);
 

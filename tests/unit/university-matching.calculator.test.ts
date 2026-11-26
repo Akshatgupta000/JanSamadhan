@@ -10,18 +10,18 @@ describe('UniversityMatchingCalculator Unit Tests', () => {
     domain: 'Water Management',
     subdomain: 'Rural Drinking Water',
     requiredExpertise: ['Civil Engineering', 'Water Resources', 'IoT Monitoring', 'GIS'],
-    district: 'Khunti',
-    latitude: 23.0722,
-    longitude: 85.2755,
+    district: 'Lucknow',
+    latitude: 26.8467,
+    longitude: 80.9462,
   };
 
   const universities: UniversityCapabilityData[] = [
     {
-      id: 'univ-bit-mesra',
-      name: 'Birla Institute of Technology, Mesra',
-      district: 'Ranchi', // Neighboring district (~40km)
-      latitude: 23.4123,
-      longitude: 85.4399,
+      id: 'univ-iit-kanpur',
+      name: 'Indian Institute of Technology, Kanpur',
+      district: 'Kanpur Nagar', // Neighboring district (~80km)
+      latitude: 26.5123,
+      longitude: 80.2329,
       departments: [
         { id: 'd1', name: 'Department of Civil and Environmental Engineering', code: 'CIVIL' },
       ],
@@ -46,13 +46,13 @@ describe('UniversityMatchingCalculator Unit Tests', () => {
       verifiedSuccessCount: 3,
     },
     {
-      id: 'univ-nit-jamshedpur',
-      name: 'National Institute of Technology, Jamshedpur',
-      district: 'East Singhbhum', // Further (~110km)
-      latitude: 22.7758,
-      longitude: 86.1437,
+      id: 'univ-mnnit-allahabad',
+      name: 'Motilal Nehru National Institute of Technology, Allahabad',
+      district: 'Prayagraj', // Further (~200km)
+      latitude: 25.4358,
+      longitude: 81.8463,
       departments: [
-        { id: 'd2', name: 'Department of Metallurgical Engineering', code: 'MET' },
+        { id: 'd2', name: 'Department of Mechanical Engineering', code: 'MECH' },
       ],
       facultyProfiles: [
         {
@@ -73,9 +73,9 @@ describe('UniversityMatchingCalculator Unit Tests', () => {
     const results = UniversityMatchingCalculator.rankUniversities(challenge, universities);
 
     expect(results).toHaveLength(2);
-    expect(results[0].universityId).toBe('univ-bit-mesra');
+    expect(results[0].universityId).toBe('univ-iit-kanpur');
     expect(results[0].rank).toBe(1);
-    expect(results[1].universityId).toBe('univ-nit-jamshedpur');
+    expect(results[1].universityId).toBe('univ-mnnit-allahabad');
     expect(results[1].rank).toBe(2);
 
     expect(results[0].totalScore).toBeGreaterThan(results[1].totalScore);
@@ -86,24 +86,24 @@ describe('UniversityMatchingCalculator Unit Tests', () => {
 
   it('should calculate score coverage indicator correctly when laboratory data is missing', () => {
     const results = UniversityMatchingCalculator.rankUniversities(challenge, universities);
-    const bitCoverage = results[0].scoreCoverage;
-    const nitCoverage = results[1].scoreCoverage;
+    const iitCoverage = results[0].scoreCoverage;
+    const mnnitCoverage = results[1].scoreCoverage;
 
-    expect(bitCoverage).toBe(1.0); // Full coverage (faculty, dept, labs available)
-    expect(nitCoverage).toBeLessThan(1.0); // Missing labs -> lower coverage
+    expect(iitCoverage).toBe(1.0); // Full coverage (faculty, dept, labs available)
+    expect(mnnitCoverage).toBeLessThan(1.0); // Missing labs -> lower coverage
   });
 
   it('should score geographic suitability higher for same or adjacent district', () => {
     const sameDistrictScore = GeospatialUtil.scoreGeographicSuitability(
-      23.0, 85.0, 'Khunti',
-      23.05, 85.02, 'Khunti'
+      26.85, 80.95, 'Lucknow',
+      26.84, 80.94, 'Lucknow'
     );
     const nearbyScore = GeospatialUtil.scoreGeographicSuitability(
-      23.07, 85.27, 'Khunti',
-      23.41, 85.43, 'Ranchi'
+      26.85, 80.95, 'Lucknow',
+      26.93, 81.19, 'Barabanki'   // ~23 km from Lucknow centre → scores 95
     );
     const farScore = GeospatialUtil.scoreGeographicSuitability(
-      23.07, 85.27, 'Khunti',
+      26.85, 80.95, 'Lucknow',
       28.61, 77.20, 'New Delhi'
     );
 
